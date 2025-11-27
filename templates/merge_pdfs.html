@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Mesclar PDFs - PDF Toolkit{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>🔗 Mesclar PDFs</h1>
+    <p>Combine múltiplos arquivos PDF em um único documento</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+            <div style="font-size: 60px; margin-bottom: 20px;">📂</div>
+            <h3>Arraste seus PDFs aqui</h3>
+            <p>ou clique para selecionar (mínimo 2 arquivos)</p>
+            <input type="file" id="fileInput" name="files" multiple accept=".pdf" required>
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+
+        <button type="submit" class="btn">🚀 Mesclar PDFs</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/merge.js' %}"></script>
+{% endblock %}

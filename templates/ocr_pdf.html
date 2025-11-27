@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}OCR - PDF Toolkit{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>🔍 OCR - Extrair Texto</h1>
+    <p>Extraia texto de PDFs escaneados e imagens</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+            <div style="font-size: 60px; margin-bottom: 20px;">🖼️</div>
+            <h3>Selecione PDF ou Imagem</h3>
+            <p>Formatos: PDF, JPG, PNG</p>
+            <input type="file" id="fileInput" name="file" accept=".pdf,.jpg,.jpeg,.png" required>
+        </div>
+
+        <div class="form-group">
+            <label>Idioma do documento:</label>
+            <select name="language">
+                <option value="por">Português</option>
+                <option value="eng">Inglês</option>
+                <option value="spa">Espanhol</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">🔍 Extrair Texto</button>
+    </form>
+</div>
+{% endblock %}

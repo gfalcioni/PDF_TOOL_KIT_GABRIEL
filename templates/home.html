@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}PDF Toolkit Pro - Home{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>🚀 Bem-vindo ao PDF Toolkit Pro</h1>
+    <p>Suas ferramentas profissionais para manipulação de PDFs</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.total_operations }}</div>
+            <div class="stat-label">Operações Realizadas</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ stats.total_size|filesizeformat }}</div>
+            <div class="stat-label">Processados</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Ferramentas</div>
+        </div>
+    </div>
+
+    <div class="card-grid">
+        <a href="/merge/" class="tool-card">
+            <div class="tool-icon">🔗</div>
+            <div class="tool-title">Mesclar PDFs</div>
+            <div class="tool-description">Combine múltiplos PDFs em um único arquivo</div>
+        </a>
+
+        <a href="/split/" class="tool-card">
+            <div class="tool-icon">✂️</div>
+            <div class="tool-title">Dividir PDF</div>
+            <div class="tool-description">Separe páginas de um PDF</div>
+        </a>
+
+        <a href="/ocr/" class="tool-card">
+            <div class="tool-icon">🔍</div>
+            <div class="tool-title">OCR</div>
+            <div class="tool-description">Extrair texto de PDFs e imagens</div>
+        </a>
+
+        <a href="/word-to-pdf/" class="tool-card">
+            <div class="tool-icon">📝</div>
+            <div class="tool-title">Word para PDF</div>
+            <div class="tool-description">Converta documentos Word em PDF</div>
+        </a>
+    </div>
+</div>
+
+{% if stats.recent_operations %}
+<div class="card">
+    <h2>📊 Operações Recentes</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Arquivo</th>
+                <th>Data</th>
+                <th>Tamanho</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for op in stats.recent_operations %}
+            <tr>
+                <td>{{ op.get_operation_type_display }}</td>
+                <td>{{ op.output_file }}</td>
+                <td>{{ op.created_at|date:"d/m/Y H:i" }}</td>
+                <td>{{ op.file_size|filesizeformat }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

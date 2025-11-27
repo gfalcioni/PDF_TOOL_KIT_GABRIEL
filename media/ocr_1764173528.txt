@@ -1,0 +1,74 @@
+
+=== PÁGINA 1 ===
+Checklist before installation
+
+A List of items needs to be done before the system engineer (Field Engineer) arrives to do the
+installation. How much that can be prepared in advance may vary, dependent on the vessels
+schedule.
+
+Items marked with * is mandatory. The list to fill out and return to Marlink can be found on next
+page.
+
+Please return this checklist in good time before installation is scheduled to start to
+project.sealink@marlink.com.
+
+
+
+=== PÁGINA 2 ===
+Preparations Checklist
+
+Shipment details (To be checked against shipping documentation!): Remark [OK/NOK/NA]
+* Antenna arrived on site? Yes
+* Indoor equipment (IDU) arrived on site? Yes
+
+In case of Certus/FBB as backup, has it arrived on site (inside IDU shipment)?
+
+Checklist before Marlink installations:
+
+* |Pedestal and foundation for VSAT antenna manufactured and mounted on
+
+board? Yes
+* |Crane ordered for lifting antenna on board? (if needed)
+Antenna mounted on board? Yes
+* Safe access to the antenna available? Yes
+Rack and UPS mounting:
+* |VSAT Rack mounted and prepared? Yes
+Marlink UPS mounted close to the rack (15U rack only)? Yes
+* |110/230-volt outlet available near rack (min 10A)? Yes
+(Cables and gyro connection:
+* Coaxial cable pulled between indoor rack and antenna? Yes
+
+** |Gyro-cable (NMEA) in place between ships gyro repeater (NMEA connection)
+land the in-door rack? It is customer’s responsibility to connect at Gyro/Repeater Yes
+side during installation.
+
+Certus / FBB — If part of the delivery:
+
+* 1x Certus or FBB cable pulled from antenna to IDU?
+
+* Certus /FBB Pedestal manufactured and mounted on board?
+
+Placement for the Certus modem/FBB IDU unit decided and prepared?
+
+eseal cemtet tntierimeu tHe 027-996414392 - Gabriel Falciani Silveira (TI)
+Phone numbers; all cellular and Inmarsat numbers. 021-997520233 - Captain Pio Grande
+F wp = i id Grande
+* [Phone numbers and contact info to the harbour agent. 439¢156-5028 - Harbour Agent Santos
+* IName of contact person on board ship during installation. +881|6-2143-5455 - Inmarsat Pip Grande
+
+Permits and safety:
+
+* Access to ship and harbour/shipyard authorized?
+
+* |Permit-to-work papers needed?
+
+The following items are not Marlink’s responsibilities:
+
+Interface to ships LAN/router. (Optional)
+
+PBX/Telephone exchange installed? (Optional)
+
+Telephones and or WIFI on board installed? (Optional)
+
+Note: If some of the preparation works are not ready when FE attend the vessel Marlink has the right to invoice
+customer for any delay caused by this.

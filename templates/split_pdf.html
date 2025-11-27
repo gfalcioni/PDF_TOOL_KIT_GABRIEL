@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Dividir PDF - PDF Toolkit{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>✂️ Dividir PDF</h1>
+    <p>Separe páginas de um arquivo PDF</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="drop-zone" onclick="document.getElementById('fileInput').click()">
+            <div style="font-size: 60px; margin-bottom: 20px;">📄</div>
+            <h3>Selecione um PDF</h3>
+            <p>Clique para escolher o arquivo</p>
+            <input type="file" id="fileInput" name="file" accept=".pdf" required>
+        </div>
+
+        <div class="form-group">
+            <label>Opção de divisão:</label>
+            <select name="pages_option" id="pagesOption" onchange="toggleRangeInputs()">
+                <option value="all">Dividir todas as páginas</option>
+                <option value="range">Selecionar intervalo</option>
+            </select>
+        </div>
+
+        <div id="rangeInputs" style="display: none;">
+            <div class="form-group">
+                <label>Página inicial:</label>
+                <input type="number" name="start_page" min="1" value="1">
+            </div>
+            <div class="form-group">
+                <label>Página final:</label>
+                <input type="number" name="end_page" min="1" value="1">
+            </div>
+        </div>
+
+        <button type="submit" class="btn">✂️ Dividir PDF</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/split.js' %}"></script>
+{% endblock %}
