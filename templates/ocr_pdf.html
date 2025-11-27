@@ -4,8 +4,8 @@
 
 {% block content %}
 <div class="card">
-    <h1>🔍 OCR - Extrair Texto</h1>
-    <p>Extraia texto de PDFs escaneados e imagens</p>
+    <h1>🔍 OCR - Reconhecimento de Texto</h1>
+    <p>Extraia texto de PDFs escaneados e imagens com OCR avançado</p>
 
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
@@ -18,15 +18,86 @@
         </div>
 
         <div class="form-group">
-            <label>Idioma do documento:</label>
-            <select name="language">
-                <option value="por">Português</option>
-                <option value="eng">Inglês</option>
-                <option value="spa">Espanhol</option>
+            <label>📝 Formato de saída:</label>
+            <select name="output_format" id="outputFormat">
+                <option value="searchable_pdf">PDF Pesquisável (texto + imagens originais)</option>
+                <option value="text_only">Somente Texto (.txt)</option>
             </select>
+            <small style="color: #666; display: block; margin-top: 5px;">
+                💡 PDF pesquisável mantém as imagens e permite busca de texto
+            </small>
         </div>
 
-        <button type="submit" class="btn">🔍 Extrair Texto</button>
+        <div class="form-group">
+            <label>🌍 Idiomas do documento (selecione um ou mais):</label>
+            <div style="background: #f8f9ff; padding: 20px; border-radius: 10px; margin-top: 10px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="language" value="por" checked style="display: block; margin-right: 10px; width: 18px; height: 18px;">
+                        <span>🇧🇷 Português</span>
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="language" value="eng" style="display: block; margin-right: 10px; width: 18px; height: 18px;">
+                        <span>🇺🇸 Inglês</span>
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="language" value="spa" style="display: block; margin-right: 10px; width: 18px; height: 18px;">
+                        <span>🇪🇸 Espanhol</span>
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="language" value="fra" style="display: block; margin-right: 10px; width: 18px; height: 18px;">
+                        <span>🇫🇷 Francês</span>
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="language" value="deu" style="display: block; margin-right: 10px; width: 18px; height: 18px;">
+                        <span>🇩🇪 Alemão</span>
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="language" value="ita" style="display: block; margin-right: 10px; width: 18px; height: 18px;">
+                        <span>🇮🇹 Italiano</span>
+                    </label>
+                </div>
+            </div>
+            <small style="color: #666; display: block; margin-top: 10px;">
+                💡 Selecione múltiplos idiomas se o documento contém textos mistos
+            </small>
+        </div>
+
+        <div class="form-group" style="background: #e8f5e9; padding: 20px; border-radius: 10px; border-left: 4px solid #4caf50;">
+            <h3 style="color: #2e7d32; margin-bottom: 10px;">✨ Recursos Avançados</h3>
+            <ul style="color: #2e7d32; line-height: 1.8;">
+                <li>✅ Mantém layout e formatação original</li>
+                <li>✅ Preserva qualidade das imagens</li>
+                <li>✅ Suporte para múltiplos idiomas simultâneos</li>
+                <li>✅ PDF pesquisável (Ctrl+F funciona!)</li>
+                <li>✅ Processamento em alta resolução (300 DPI)</li>
+            </ul>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; font-size: 1.2em;">
+            🔍 Processar com OCR
+        </button>
     </form>
+</div>
+
+<div class="card" style="margin-top: 30px;">
+    <h2>📚 Como funciona o OCR?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+        <div style="background: #f8f9ff; padding: 20px; border-radius: 10px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">📄</div>
+            <h3>1. Upload</h3>
+            <p style="color: #666;">Envie seu PDF escaneado ou imagem</p>
+        </div>
+        <div style="background: #f8f9ff; padding: 20px; border-radius: 10px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">🔍</div>
+            <h3>2. OCR</h3>
+            <p style="color: #666;">Reconhecimento óptico de caracteres</p>
+        </div>
+        <div style="background: #f8f9ff; padding: 20px; border-radius: 10px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">✅</div>
+            <h3>3. Download</h3>
+            <p style="color: #666;">PDF pesquisável ou texto puro</p>
+        </div>
+    </div>
 </div>
 {% endblock %}
