@@ -17,7 +17,10 @@ import tempfile
 import shutil
 from .models import PDFOperation
 
+#Definindo o caminho das bibilotecas instaladas no computador
+import pytesseract
 pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
 
 
 def cleanup_temp_files(older_than_hours=1):
@@ -178,49 +181,55 @@ def split_pdf_view(request):
 
 
 def ocr_pdf_view(request):
-    """Extrair texto de PDF com OCR"""
+    """OCR profissional usando OCRmyPDF"""
     if request.method == 'POST':
         file = request.FILES.get('file')
-        language = request.POST.get('language', 'por')  # por=português, eng=inglês
+        languages = request.POST.getlist('language')
         
         if not file:
-            messages.error(request, 'Selecione um arquivo PDF ou imagem')
+            messages.error(request, 'Selecione um arquivo PDF')
             return redirect('ocr_pdf')
+        
+        if not languages:
+            languages = ['por']
         
         start_time = time.time()
         temp_input_path = None
+        output_path = None
         
         try:
-            # Salvar arquivo temporariamente (necessário para pdf2image e pytesseract)
-            temp_input_path = settings.MEDIA_ROOT / f'temp_{int(time.time())}_{file.name}'
+            import ocrmypdf
+            
+            # Salvar arquivo de entrada
+            temp_input_path = settings.MEDIA_ROOT / f'temp_input_{int(time.time())}_{file.name}'
             with open(temp_input_path, 'wb') as temp_file:
                 for chunk in file.chunks():
                     temp_file.write(chunk)
             
-            # Verificar se é PDF ou imagem
-            if file.name.lower().endswith('.pdf'):
-                # Converter PDF para imagens
-               images = convert_from_path(
-                   temp_input_path,
-                   poppler_path=settings.POPPLER_PATH
-                   )
-            else:
-                # É uma imagem direta
-                images = [Image.open(temp_input_path)]
-            
-            extracted_text = []
-            for i, image in enumerate(images):
-                text = pytesseract.image_to_string(image, lang=language)
-                extracted_text.append(f"\n=== PÁGINA {i+1} ===\n{text}")
-            
-            full_text = '\n'.join(extracted_text)
-            
-            # Salvar como TXT
-            output_filename = f'ocr_{int(time.time())}.txt'
+            # Definir arquivo de saída
+            output_filename = f'ocr_searchable_{int(time.time())}.pdf'
             output_path = settings.MEDIA_ROOT / output_filename
             
-            with open(output_path, 'w', encoding='utf-8') as f:
-                f.write(full_text)
+            # Combinar linguagens (ex: 'por+eng' para português e inglês)
+            lang_string = '+'.join(languages)
+            
+            # Processar com OCRmyPDF
+            ocrmypdf.ocr(
+                input_file=str(temp_input_path),
+                output_file=str(output_path),
+                language=lang_string,
+                deskew=True,              # Corrigir inclinação
+                rotate_pages=True,        # Rotacionar automaticamente
+                remove_background=False,  # Manter fundo
+                optimize=1,               # Otimizar tamanho
+                output_type='pdfa',       # PDF/A padrão
+                image_dpi=300,            # Alta qualidade
+                jpeg_quality=95,
+                png_quality=95,
+                jobs=4,                   # Processos paralelos
+                use_threads=True,
+                progress_bar=False
+            )
             
             # Salvar operação
             PDFOperation.objects.create(
@@ -231,12 +240,17 @@ def ocr_pdf_view(request):
                 processing_time=time.time() - start_time
             )
             
-            messages.success(request, f'OCR concluído! Texto extraído de {len(images)} páginas')
+            messages.success(
+                request,
+                f'✅ PDF pesquisável criado! Idiomas: {", ".join(languages)}'
+            )
             
-            # Retornar arquivo
-            response = FileResponse(open(output_path, 'rb'), as_attachment=True, filename=output_filename)
+            response = FileResponse(
+                open(output_path, 'rb'),
+                as_attachment=True,
+                filename=output_filename
+            )
             
-            # Limpar arquivo temporário
             if temp_input_path and temp_input_path.exists():
                 temp_input_path.unlink()
             
@@ -244,9 +258,10 @@ def ocr_pdf_view(request):
             
         except Exception as e:
             messages.error(request, f'Erro no OCR: {str(e)}')
-            # Limpar arquivo temporário em caso de erro
             if temp_input_path and temp_input_path.exists():
                 temp_input_path.unlink()
+            if output_path and output_path.exists():
+                output_path.unlink()
             return redirect('ocr_pdf')
     
     return render(request, 'ocr_pdf.html')
